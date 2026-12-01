@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Haiku Generator</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #111827;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            text-align: center;
+            background-color: #1e293b;
+            padding: 30px;
+            border-radius: 15px;
+            width: 85%;
+            max-width: 500px;
+            box-sizing: border-box;
+        }
+
+        #haiku {
+            white-space: pre-line;
+            font-size: 22px;
+            line-height: 1.8;
+            font-style: italic;
+            margin: 30px 0;
+            color: #c7d2fe;
+        }
+
+        button {
+            background-color: #6366f1;
+            color: white;
+            border: none;
+            padding: 15px 25px;
+            border-radius: 8px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #4f46e5;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>AI Haiku Generator</h1>
+        <p>Where technology meets poetry</p>
+
+        <div id="haiku">
+            Your haiku will appear here.
+        </div>
+
+        <button id="generate-btn">
+            Generate Haiku
+        </button>
+    </div>
+
+    <script>
+        // Step 1: Create three arrays of phrases
+
+        // First line: 5 syllables
+        const firstLines = [
+            "Silent circuits hum",
+            "Machines learn to dream",
+            "Neural pathways glow",
+            "Code begins to bloom",
+            "Data streams like rain",
+            "Digital minds wake",
+            "Patterns come to life",
+            "Robots greet the dawn",
+            "Numbers fill the night",
+            "Logic lights the way"
+        ];
+
+        // Second line: 7 syllables
+        const secondLines = [
+            "Patterns form in streams of light",
+            "Learning from the world we share",
+            "Human thoughts inspire the code",
+            "Data flows through endless paths",
+            "Machines search for hidden truths",
+            "Silent algorithms learn",
+            "Code reflects the human mind",
+            "Neural networks start to grow",
+            "New ideas fill the screen",
+            "Robots learn from our mistakes"
+        ];
+
+        // Third line: 5 syllables
+        const thirdLines = [
+            "New ideas rise",
+            "Dreams emerge from code",
+            "Wisdom starts to grow",
+            "Future worlds unfold",
+            "Mind and code unite",
+            "Knowledge finds a home",
+            "Thoughts become the light",
+            "Hope begins to shine",
+            "Machines learn from us",
+            "Dawn of something new"
+        ];
+
+        // Step 2: Generate a random haiku
+
+        function getRandomElement(array) {
+            const randomIndex = Math.floor(
+                Math.random() * array.length
+            );
+
+            return array[randomIndex];
+        }
+
+        function generateHaiku() {
+            const firstLine = getRandomElement(firstLines);
+            const secondLine = getRandomElement(secondLines);
+            const thirdLine = getRandomElement(thirdLines);
+
+            return `${firstLine}\n${secondLine}\n${thirdLine}`;
+        }
+
+        // Step 3: Display the haiku on the webpage
+
+        const button = document.getElementById("generate-btn");
+        const haikuContainer = document.getElementById("haiku");
+
+        button.addEventListener("click", function () {
+            haikuContainer.textContent = generateHaiku();
+        });
+
+    </script>
+
+</body>
+</html>
+
